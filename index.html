@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Editor de Orações — Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="grain"></div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">Studio de Oração</span>
+      </div>
+
+      <!-- Tab Navigation -->
+      <nav class="tab-nav" id="tabNav">
+        <button class="tab-btn active" data-tab="1">
+          <span class="tab-num">01</span>
+          <span class="tab-label">Roteiro</span>
+        </button>
+        <button class="tab-btn" data-tab="2">
+          <span class="tab-num">02</span>
+          <span class="tab-label">Blocos</span>
+        </button>
+        <button class="tab-btn" data-tab="3">
+          <span class="tab-num">03</span>
+          <span class="tab-label">Gravação</span>
+        </button>
+        <button class="tab-btn" data-tab="4">
+          <span class="tab-num">04</span>
+          <span class="tab-label">Edição</span>
+        </button>
+        <button class="tab-btn" data-tab="5">
+          <span class="tab-num">05</span>
+          <span class="tab-label">Exportar</span>
+        </button>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <span class="project-name" id="projectNameDisplay" title="Nome do projeto">—</span>
+        <button class="btn btn-icon-hdr" id="undoBtn" disabled title="Desfazer (Ctrl+Z)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 7v6h6"/><path d="M3 13A9 9 0 1 0 5.5 5"/></svg>
+          Desfazer
+        </button>
+        <button class="btn btn-icon-hdr" id="saveBtn" title="Salvar Projeto">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+          Salvar
+        </button>
+        <button class="btn btn-icon-hdr" id="openBtn" title="Abrir Projeto">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z"/></svg>
+          Abrir
+        </button>
+        <button class="btn btn-icon-hdr btn-gold" id="libraryBtn" title="Biblioteca de Projetos">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+          Biblioteca
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+
+    <!-- STEP 1: Roteiro -->
+    <section class="step-panel active" id="step1">
+      <div class="step-header">
+        <div class="step-number">01</div>
+        <div>
+          <h2 class="step-title">Roteiro</h2>
+          <p class="step-desc">Cole ou digite o texto completo da sua oração</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <textarea id="scriptInput" class="script-textarea" placeholder="Escreva ou cole o roteiro da oração aqui...
+
+Exemplo:
+Senhor, abrimos este momento em seu nome.
+Que tua graça esteja sobre nós hoje.
+Guia nossos passos no caminho da luz.
+Amém."></textarea>
+        <div class="char-count"><span id="charCount">0</span> caracteres</div>
+        <button class="btn btn-primary btn-lg" id="goToStep2">
+          <span>Dividir em Blocos</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: Blocos -->
+    <section class="step-panel" id="step2">
+      <div class="step-header">
+        <div class="step-number">02</div>
+        <div>
+          <h2 class="step-title">Blocos de Texto</h2>
+          <p class="step-desc">Edite, una ou divida os blocos antes de gravar</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div class="blocks-toolbar">
+          <button class="btn btn-ghost" id="autoSplitBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg>
+            Auto-dividir
+          </button>
+          <button class="btn btn-ghost" id="addBlockBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+            Novo bloco
+          </button>
+        </div>
+        <div id="blocksContainer" class="blocks-list"></div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Gravação -->
+    <section class="step-panel" id="step3">
+      <div class="step-header">
+        <div class="step-number">03</div>
+        <div>
+          <h2 class="step-title">Gravar Áudios</h2>
+          <p class="step-desc">Grave ou importe áudio para cada bloco</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div id="recordingBlocks" class="recording-blocks"></div>
+      </div>
+    </section>
+
+    <!-- STEP 4: Edição de Waveform -->
+    <section class="step-panel" id="step4">
+      <div class="step-header">
+        <div class="step-number">04</div>
+        <div>
+          <h2 class="step-title">Editar Áudios</h2>
+          <p class="step-desc">Arraste os marcadores para cortar silêncios</p>
+        </div>
+      </div>
+      <div class="step-body">
+        <div id="waveformBlocks" class="waveform-blocks"></div>
+      </div>
+    </section>
+
+    <!-- STEP 5: União + SRT -->
+    <section class="step-panel" id="step5">
+      <div class="step-header">
+        <div class="step-number">05</div>
+        <div>
+          <h2 class="step-title">Exportar</h2>
+          <p class="step-desc">Gere o áudio final e a legenda SRT sincronizada</p>
+        </div>
+      </div>
+      <div class="step-body">
+
+        <!-- Audio Final -->
+        <div class="export-section">
+          <h3 class="export-section-title">🎙️ Áudio Final</h3>
+          <div class="final-preview" id="finalAudioPreview">
+            <div class="preview-icon">🎙️</div>
+            <p>Clique em <strong>Gerar Áudio Final</strong> para unir todos os blocos</p>
+          </div>
+          <div class="blocks-summary" id="blocksSummary"></div>
+          <div class="action-buttons">
+            <button class="btn btn-primary btn-lg" id="mergeAudioBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+              Gerar Áudio Final
+            </button>
+            <button class="btn btn-success btn-lg hidden" id="downloadAudioBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download MP3
+            </button>
+          </div>
+        </div>
+
+        <!-- SRT -->
+        <div class="export-section">
+          <h3 class="export-section-title">📝 Legenda SRT</h3>
+          <div class="srt-preview-wrapper">
+            <pre id="srtPreview" class="srt-preview">O arquivo SRT será gerado aqui...</pre>
+          </div>
+          <div class="action-buttons">
+            <button class="btn btn-primary btn-lg" id="generateSrtBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Gerar SRT
+            </button>
+            <button class="btn btn-success btn-lg hidden" id="downloadSrtBtn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Download .srt
+            </button>
+          </div>
+        </div>
+
+        <div class="export-footer">
+          <button class="btn btn-ghost" id="restartBtn">↺ Recomeçar</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Save Project Modal -->
+  <div id="saveModal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <h3 class="modal-title">💾 Salvar Projeto</h3>
+      <p class="modal-desc">Digite um nome para o projeto:</p>
+      <input type="text" id="projectNameInput" class="modal-input" placeholder="Minha Oração..." />
+      <div class="modal-actions">
+        <button class="btn btn-ghost" id="saveModalCancel">Cancelar</button>
+        <button class="btn btn-primary" id="saveModalConfirm">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
